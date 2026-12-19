@@ -7,6 +7,7 @@ REPO="https://github.com/RSDuck/duckstation.git"
 BRANCH="switch-port"
 COMMIT="a7feccf54eadf6a54bebbf90ff1b4f327716c9ec"
 PATCH="$HERE/../patches/duckstation-ps4.patch"
+ZH_PATCH="$HERE/../patches/zh-cn.patch"
 
 mkdir -p "$PSB/src"
 if [ ! -d "$SRC/.git" ]; then
@@ -26,4 +27,18 @@ else
     git -C "$SRC" clean -qfd
     git -C "$SRC" apply --whitespace=nowarn "$PATCH"
     echo "  DuckStation: PS4 patch applied"
+fi
+
+if git -C "$SRC" apply --reverse --check "$ZH_PATCH" 2>/dev/null; then
+    echo "  DuckStation: Chinese translation patch already applied"
+else
+    if git -C "$SRC" apply --whitespace=nowarn "$ZH_PATCH" 2>/dev/null; then
+        echo "  DuckStation: Chinese translation patch applied"
+    else
+        git -C "$SRC" reset -q --hard "$COMMIT"
+        git -C "$SRC" clean -qfd
+        git -C "$SRC" apply --whitespace=nowarn "$PATCH"
+        git -C "$SRC" apply --whitespace=nowarn "$ZH_PATCH"
+        echo "  DuckStation: PS4 patch and Chinese translation patch re-applied"
+    fi
 fi
