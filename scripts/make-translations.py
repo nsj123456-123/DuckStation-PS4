@@ -4,7 +4,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 src_dir, out_dir = sys.argv[1], sys.argv[2]
-LANGUAGES = {"es": "duckstation-qt_es.ts", "es-ES": "duckstation-qt_es-ES.ts", "pt-BR": "duckstation-qt_pt-BR.ts"}
+LANGUAGES = {"es": "duckstation-qt_es.ts", "es-ES": "duckstation-qt_es-ES.ts", "pt-BR": "duckstation-qt_pt-BR.ts", "zh-CN": "duckstation-qt_zh-CN.ts"}
 
 os.makedirs(out_dir, exist_ok=True)
 for code, name in LANGUAGES.items():
