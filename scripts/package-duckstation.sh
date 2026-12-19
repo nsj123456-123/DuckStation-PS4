@@ -20,6 +20,8 @@ mkdir -p "$STAGE/sce_sys"
 cp "$EBOOT" "$STAGE/eboot.bin"
 cp -r "$BUILD/pkgroot/resources" "$STAGE/resources"
 python3 "$HERE/make-translations.py" "$SRC/src/duckstation-qt/translations" "$STAGE/resources/translations"
+mkdir -p "$STAGE/resources/fonts"
+cp "$HERE/NotoSansSC-ZH.ttf" "$STAGE/resources/fonts/NotoSansSC-ZH.ttf"
 python3 "$HERE/make-art.py" "$STAGE/sce_sys" "$SRC/data/resources/images/duck.png"
 echo "$VERSION" > "$STAGE/version.txt"
 cp "$SRC/LICENSE" "$STAGE/LICENSE.txt" 2>/dev/null || true
